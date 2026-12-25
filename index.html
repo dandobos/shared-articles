@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Shared Articles</title>
+  <style>
+    :root {
+      --bg: #fcfcfc;
+      --ink: rgb(43, 47, 41);
+      --muted: rgba(43, 47, 41, 0.65);
+      --border: rgba(43, 47, 41, 0.14);
+      --accent: #1d9bf0;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Liberation Serif", serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141513;
+        --ink: #ecebe6;
+        --muted: rgba(236, 235, 230, 0.68);
+        --border: rgba(236, 235, 230, 0.16);
+        --accent: #3aa8f5;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--sans);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 64px 28px 88px;
+      }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .entry {
+      display: block;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry:hover .entry-title,
+    .entry:focus-visible .entry-title {
+      color: var(--accent);
+    }
+
+    .entry-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .entry-meta {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Shared Articles</h1>
+    <p class="subtitle">Permanent reading pages for posts and articles.</p>
+    <a class="entry" href="nicbstme-agi-nihilism.html">
+      <p class="entry-title">Nicolas Bustamante on AGI nihilism</p>
+      <p class="entry-meta">@nicbstme · 24 December 2026</p>
+    </a>
+  </main>
+</body>
+</html>

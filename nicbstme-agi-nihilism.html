@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Nicolas Bustamante on AGI nihilism</title>
+  <style>
+    :root {
+      --bg: #fcfcfc;
+      --ink: rgb(43, 47, 41);
+      --muted: rgba(43, 47, 41, 0.65);
+      --border: rgba(43, 47, 41, 0.14);
+      --accent: #1d9bf0;
+      --avatar-bg: rgba(29, 155, 240, 0.12);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Liberation Serif", serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141513;
+        --ink: #ecebe6;
+        --muted: rgba(236, 235, 230, 0.68);
+        --border: rgba(236, 235, 230, 0.16);
+        --accent: #3aa8f5;
+        --avatar-bg: rgba(58, 168, 245, 0.16);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 64px 28px 88px;
+      }
+    }
+
+    .back {
+      display: inline-block;
+      margin: 0 0 28px;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .back:hover {
+      color: var(--accent);
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .identity {
+      min-width: 0;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .verified {
+      display: inline-flex;
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .verified svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    .meta {
+      margin: 4px 0 0;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .lead,
+    .prose p {
+      margin: 0 0 1.15em;
+    }
+
+    .lead {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+    }
+
+    .prose {
+      margin: 0;
+    }
+
+    .closing {
+      margin: 1.6em 0 0;
+      padding: 0.15em 0 0.15em 1em;
+      border-left: 3px solid var(--accent);
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .stats {
+      margin: 40px 0 0;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 12px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .stat {
+      min-width: 0;
+    }
+
+    .stat-value {
+      display: block;
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 650;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    .stats-note {
+      margin: 16px 0 0;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    footer {
+      margin: 36px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    footer p {
+      margin: 0 0 0.55em;
+    }
+
+    footer p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="index.html">All shared articles</a>
+
+    <p class="kicker">Post from X</p>
+
+    <header class="byline">
+      <div class="avatar" aria-hidden="true">NB</div>
+      <div class="identity">
+        <p class="author">
+          Nicolas Bustamante
+          <span class="verified" title="Verified" aria-label="Verified">
+            <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="11" fill="currentColor"></circle>
+              <path d="M9.55 14.85 6.2 11.5l1.2-1.2 2.15 2.15 5.05-5.05 1.2 1.2z" fill="#fff"></path>
+            </svg>
+          </span>
+        </p>
+        <p class="meta">@nicbstme · Thursday 24 December 2026, 1:38pm AEDT</p>
+      </div>
+    </header>
+
+    <article>
+      <p class="lead">I think I suffer from what I’d call AGI nihilism.</p>
+
+      <div class="prose">
+        <p>It’s this increasingly pervasive feeling that most of what you spend your time and energy on will eventually be one-shotted by a superior intelligence.</p>
+        <p>Recently, I spent three days working on a fairly complex engineering problem, only for a new model to come out and solve it almost effortlessly. I’ve had conversations with friends in mathematics who have spent years of their lives working on problems that a new model solved in minutes.</p>
+        <p>When you’ve built so much of your identity around your intellectual abilities, there’s something profoundly dehumanizing about this experience.</p>
+        <p>I was wide awake for three hours last night thinking about all the late nights and weekends I’ve spent working. Every hour I spend working on a weekend is an hour I’m not spending with my wife and my daughter. It used to be a trade-off I could rationalize because I felt a sense of achievement. But what if the very thing I’m sacrificing that time for can be done in 60 seconds by a model released three months from now?</p>
+        <p>2026 was an exhausting year for me. I felt forced to work at machine speed because I was the bottleneck for my agents. I constantly needed to be connected, to approve things, to steer, to provide feedback. My working hours were increasingly dictated by machines that didn’t need to sleep.</p>
+        <p>And now, at the end of 2026, I can see myself being progressively removed from the loop, for better or worse.</p>
+        <p>In many workflows, having a human in the loop is becoming a liability rather than an asset. It’s increasingly about defining objectives, establishing verification loops and letting swarms of agents work towards them autonomously. Some days I feel like a human subagent whose primary function is to click approve.</p>
+        <p>There is also something genuinely terrifying about interacting with an intelligence that is becoming so capable and so fast that you can no longer comprehend everything it’s doing, let alone compete with it.</p>
+        <p>I sometimes wonder if this is how other animals experience humans. What does it mean to exist alongside a form of intelligence whose capabilities you cannot fully comprehend and whose decisions you are ultimately at the mercy of?</p>
+        <p>After millennia of human civilization, we are witnessing, within our own lifetime, the emergence of something potentially vastly more intelligent than ourselves. How bizarre is that?</p>
+        <p>And the paradox is that I absolutely love the progress. I’m deeply AGI-pilled. I embrace the acceleration and I’m constantly blown away by what these models can do.</p>
+        <p>But when I extrapolate what we’re seeing in software engineering, mathematics and physics to biology, robotics and eventually almost every intellectual and physical endeavor, I find myself staring into a sort of existential black hole.</p>
+        <p>If even someone like me, who sees it coming and actively embraces it, finds it emotionally brutal at times, I cannot imagine what it will feel like when this hits like a tsunami for millions of people who haven’t had the luxury of gradually processing it.</p>
+        <p>I don’t have the answers. But I suspect that navigating this transition will require an extraordinary amount of empathy, honesty and authenticity.</p>
+        <p>Perhaps part of the answer is to stop deriving our sense of self-worth from what we can accomplish and start finding it in who we are.</p>
+      </div>
+
+      <p class="closing">A superior intelligence may eventually replicate everything I can do. But it cannot live my life for me!</p>
+    </article>
+
+    <section class="stats" aria-label="Engagement">
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-value">10,122</span>
+          <span class="stat-label">Likes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">1,225</span>
+          <span class="stat-label">Reposts</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">540</span>
+          <span class="stat-label">Quotes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">743</span>
+          <span class="stat-label">Replies</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">5,359</span>
+          <span class="stat-label">Bookmarks</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">798,235</span>
+          <span class="stat-label">Views</span>
+        </div>
+      </div>
+      <p class="stats-note">Public engagement counts on X as of Friday 25 December 2026, 10:12am AEDT.</p>
+    </section>
+
+    <footer>
+      <p>Original post: <a href="https://x.com/nicbstme/status/2135928039590805633">https://x.com/nicbstme/status/2135928039590805633</a></p>
+      <p>Formatted as a permanent reading page so you can read it without an X account.</p>
+    </footer>
+  </main>
+</body>
+</html>
