@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Maxine Pye (@LiveAncestral) on 740 fake science studies</title>
+  <style>
+    :root {
+      --bg: #fcfcfc;
+      --ink: rgb(43, 47, 41);
+      --muted: rgba(43, 47, 41, 0.65);
+      --border: rgba(43, 47, 41, 0.14);
+      --accent: #1d9bf0;
+      --avatar-bg: rgba(29, 155, 240, 0.12);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Liberation Serif", serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141513;
+        --ink: #ecebe6;
+        --muted: rgba(236, 235, 230, 0.68);
+        --border: rgba(236, 235, 230, 0.16);
+        --accent: #3aa8f5;
+        --avatar-bg: rgba(58, 168, 245, 0.16);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 64px 28px 88px;
+      }
+    }
+
+    .back {
+      display: inline-block;
+      margin: 0 0 28px;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .back:hover {
+      color: var(--accent);
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .identity {
+      min-width: 0;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .verified {
+      display: inline-flex;
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .verified svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    .meta {
+      margin: 4px 0 0;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 1.15em;
+      font-family: var(--sans);
+      font-size: 1.5rem;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    .prose p {
+      margin: 0 0 1.15em;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sources {
+      margin: 36px 0 0;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .sources h2 {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      font-weight: 650;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .sources-meta {
+      margin: 0 0 12px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .sources p {
+      margin: 0 0 0.7em;
+    }
+
+    .sources p:last-child {
+      margin-bottom: 0;
+    }
+
+    .stats {
+      margin: 40px 0 0;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 12px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .stat {
+      min-width: 0;
+    }
+
+    .stat-value {
+      display: block;
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 650;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    .stats-note {
+      margin: 16px 0 0;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    footer {
+      margin: 36px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    footer p {
+      margin: 0 0 0.55em;
+    }
+
+    footer p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="index.html">All shared articles</a>
+
+    <p class="kicker">Post from X</p>
+
+    <header class="byline">
+      <div class="avatar" aria-hidden="true">MP</div>
+      <div class="identity">
+        <p class="author">
+          Maxine Pye
+          <span class="verified" title="Verified" aria-label="Verified">
+            <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="11" fill="currentColor"></circle>
+              <path d="M9.55 14.85 6.2 11.5l1.2-1.2 2.15 2.15 5.05-5.05 1.2 1.2z" fill="#fff"></path>
+            </svg>
+          </span>
+        </p>
+        <p class="meta">@LiveAncestral · Thu 24 Dec 2026, 9:03am AEDT</p>
+      </div>
+    </header>
+
+    <article>
+      <h1>740 published science studies caught with made-up numbers</h1>
+
+      <div class="prose">
+        <p>Two outsiders just used AI to catch 740 published science studies with made-up numbers.</p>
+        <p>Not a university. Not the journals.</p>
+        <p>A startup founder named Derik Kauffman (Blacklight Science) and a Boston nonprofit called the Metascience Observatory (run by Dan Elton).</p>
+        <p>They scanned millions of papers and found 740 studies where the "real" patient and lab results weren't measured at all.</p>
+        <p>They matched numbers spat out by a computer's random number generator.</p>
+        <p>Even a paper from a Nobel Prize winner's lab got caught.</p>
+        <p>They could only check journals that force scientists to show their raw numbers.</p>
+        <p>Most journals don't require that.</p>
+        <p>And drug companies don't have to show their raw numbers at all.</p>
+        <p>Take ezetimibe, a cholesterol-lowering drug.</p>
+        <p>In the EWTOPIA 75 heart disease trial (published in Circulation), the paper literally states:</p>
+        <p>"The data, analytical methods, and study materials will not be made available to other researchers for purposes of reproducing the results or replicating the procedure."</p>
+        <p>In school, if you hide your workings, you fail the maths test.</p>
+        <p>In medicine, drug companies hide the workings and tell you to swallow the pill anyway.</p>
+        <p>740 fake studies is just what got caught in the tiny slice of science people were actually allowed to check.</p>
+        <p>Demand the raw data from every single study.</p>
+      </div>
+
+      <aside class="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources cited by the author</h2>
+        <p class="sources-meta">Self-reply posted 1 minute later, Thu 24 Dec 2026, 9:04am AEDT. <a href="https://x.com/LiveAncestral/status/2135859198722441337">https://x.com/LiveAncestral/status/2135859198722441337</a></p>
+        <p>Nature (17 Dec 2026) AI flags hundreds of papers with data seemingly created by random number generators</p>
+        <p>Circulation (2019) EWTOPIA 75 ezetimibe trial</p>
+      </aside>
+    </article>
+
+    <section class="stats" aria-label="Engagement">
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-value">2,165</span>
+          <span class="stat-label">Likes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">549</span>
+          <span class="stat-label">Reposts</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">91</span>
+          <span class="stat-label">Quotes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">66</span>
+          <span class="stat-label">Replies</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">520</span>
+          <span class="stat-label">Bookmarks</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">231,896</span>
+          <span class="stat-label">Views</span>
+        </div>
+      </div>
+      <p class="stats-note">Engagement counts recorded Sun 27 Dec 2026, 10:46am AEDT.</p>
+    </section>
+
+    <footer>
+      <p>Original post: <a href="https://x.com/LiveAncestral/status/2135858907281256765">https://x.com/LiveAncestral/status/2135858907281256765</a></p>
+      <p><a href="index.html">All shared articles</a></p>
+      <p>This page was formatted as a permanent reading page so it can be read without an X account.</p>
+    </footer>
+  </main>
+</body>
+</html>
